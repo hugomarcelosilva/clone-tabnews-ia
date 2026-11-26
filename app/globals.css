@@ -5,13 +5,21 @@
   --btn: #0069d9;
   --btn2: #0053ad;
 }
-* { box-sizing: border-box; min-width: 0; }
-html, body { min-height: 100%; }
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+html,
+body {
+  min-height: 100%;
+}
 body {
   margin: 0;
   background: var(--bg);
   color: var(--ink);
-  font: 17px/1.5 Arial, sans-serif;
+  font:
+    17px/1.5 Arial,
+    sans-serif;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -22,7 +30,11 @@ body {
   padding-left: max(5vw, 16px, env(safe-area-inset-left, 0px));
   padding-right: max(5vw, 16px, env(safe-area-inset-right, 0px));
 }
-main { display: flex; flex-direction: column; align-items: center; }
+main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
 h1 {
   font-size: clamp(26px, 6vw, 40px);
   line-height: 1.15;
@@ -40,8 +52,13 @@ button {
   color: #fff;
   cursor: pointer;
 }
-button:hover { background: var(--btn2); }
-button:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+button:hover {
+  background: var(--btn2);
+}
+button:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
 .foto {
   margin-top: 24px;
   width: auto;
@@ -49,7 +66,7 @@ button:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
   max-width: min(100%, 520px);
   max-height: 70svh;
   border-radius: 14px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, .2);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
 }
 .musica {
   position: absolute;

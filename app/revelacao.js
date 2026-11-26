@@ -1,22 +1,30 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { getImageProps } from "next/image";
+import Image, { getImageProps } from "next/image";
 
-const cores = ["#e6261f", "#ffb400", "#00a05a", "#0a5cff", "#ff4fa3", "#8a2be2"];
+const cores = [
+  "#e6261f",
+  "#ffb400",
+  "#00a05a",
+  "#0a5cff",
+  "#ff4fa3",
+  "#8a2be2",
+];
 
 // "Dias da Juventude" — Terno Rei, trecho de 0:50 a 1:10
 const MUSICA = { videoId: "kbe7US4O910", startSeconds: 50, endSeconds: 70 };
 
 // A foto só aparece depois do clique; o tamanho exibido é no máximo 520px.
-const { props: foto } = getImageProps({
+const FOTO = {
   src: "/amigao.jpeg",
-  alt: "O maior amigo do seu pai",
   width: 768,
   height: 1024,
   sizes: "(max-width: 580px) 90vw, 520px",
   loading: "eager",
-});
+};
+const ALT_FOTO = "O maior amigo do seu pai";
+const { props: foto } = getImageProps({ ...FOTO, alt: ALT_FOTO });
 
 function quandoOcioso(callback) {
   if ("requestIdleCallback" in window) {
@@ -27,7 +35,7 @@ function quandoOcioso(callback) {
   return () => clearTimeout(id);
 }
 
-// Baixa a mesma variante otimizada que o <img> vai escolher, para a foto
+// Baixa a mesma variante otimizada que o <Image> vai escolher, para a foto
 // aparecer na hora em que a resposta for revelada.
 function preCarregarFoto() {
   const img = new window.Image();
@@ -54,9 +62,35 @@ function carregarApiYouTube() {
 }
 
 function soltarConfete(confetti) {
-  confetti({ particleCount: 150, angle: 90, spread: 90, origin: { x: 0.5, y: 0.6 }, colors: cores });
-  setTimeout(() => confetti({ particleCount: 80, angle: 60, spread: 50, origin: { x: 0, y: 0.7 }, colors: cores }), 250);
-  setTimeout(() => confetti({ particleCount: 80, angle: 120, spread: 50, origin: { x: 1, y: 0.7 }, colors: cores }), 400);
+  confetti({
+    particleCount: 150,
+    angle: 90,
+    spread: 90,
+    origin: { x: 0.5, y: 0.6 },
+    colors: cores,
+  });
+  setTimeout(
+    () =>
+      confetti({
+        particleCount: 80,
+        angle: 60,
+        spread: 50,
+        origin: { x: 0, y: 0.7 },
+        colors: cores,
+      }),
+    250,
+  );
+  setTimeout(
+    () =>
+      confetti({
+        particleCount: 80,
+        angle: 120,
+        spread: 50,
+        origin: { x: 1, y: 0.7 },
+        colors: cores,
+      }),
+    400,
+  );
 }
 
 function tocar(player) {
@@ -90,7 +124,12 @@ export default function Revelacao() {
         width: 320,
         height: 180,
         videoId: MUSICA.videoId,
-        playerVars: { playsinline: 1, rel: 0, start: MUSICA.startSeconds, end: MUSICA.endSeconds },
+        playerVars: {
+          playsinline: 1,
+          rel: 0,
+          start: MUSICA.startSeconds,
+          end: MUSICA.endSeconds,
+        },
         events: {
           onReady: ({ target }) => {
             prontoRef.current = true;
@@ -120,15 +159,22 @@ export default function Revelacao() {
     if (prontoRef.current) tocar(playerRef.current);
     else tocarQuandoProntoRef.current = true;
 
-    import("canvas-confetti").then(({ default: confetti }) => soltarConfete(confetti));
+    import("canvas-confetti").then(({ default: confetti }) =>
+      soltarConfete(confetti),
+    );
   }
 
   return (
     <>
       {mostrar ? (
-        <img className="foto" {...foto} />
+        <Image className="foto" {...FOTO} alt={ALT_FOTO} />
       ) : (
-        <button type="button" onClick={revelar} onPointerEnter={preparar} onFocus={preparar}>
+        <button
+          type="button"
+          onClick={revelar}
+          onPointerEnter={preparar}
+          onFocus={preparar}
+        >
           Mostrar a resposta
         </button>
       )}
